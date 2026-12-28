@@ -116,7 +116,6 @@
 .button .icon .svg-icon { width: 1.05em; height: 1.05em; }
 .scroll-to-top .svg-icon { width: 18px; height: 18px; }
 .flow-dot .svg-icon { width: 0.9em; height: 0.9em; }
-.section-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.1rem; margin-top: 1.1rem; font-size: 0.92rem; }
 .section-nav a { color: #334155; border-bottom: 1px solid transparent; }
 .section-nav a:hover, .section-nav a:focus-visible { color: #2563eb; border-bottom-color: #2563eb; }
 .hl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
@@ -133,3 +132,11 @@
 /* keep the leaderboard inside the screen on phones: the table scrolls sideways instead */
 #leaderboard > .container { width: 100%; min-width: 0; }
 #leaderboard .column { min-width: 0; }
+
+/* top section menu, centred and kept at the top while scrolling */
+.top-nav { position: sticky; top: 0; z-index: 30; display: flex; justify-content: center; gap: 0 1.6rem; padding: .7rem 1rem; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #e2e8f0; font-size: .92rem; font-weight: 500; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+.top-nav::-webkit-scrollbar { display: none; }
+main section[id] { scroll-margin-top: 52px; }
+@media (max-width: 768px) { .top-nav { justify-content: flex-start; gap: 0 1.1rem; } }
+/* all link buttons on one line on wider screens */
+@media (min-width: 1024px) { .publication-links { display: flex; flex-wrap: nowrap; justify-content: center; } .publication-links .link-block a { margin: 8px 5px; } }
