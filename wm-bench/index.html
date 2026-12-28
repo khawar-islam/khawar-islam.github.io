@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WM-Bench: World-Model Video Understanding Benchmark for MLLMs</title>
+  <meta name="description" content="WM-Bench is an open-ended video understanding benchmark of 13,430 QA pairs over 1,343 videos that tests world modeling in MLLMs, with a 25-model leaderboard.">
+  <meta name="keywords" content="WM-Bench, video understanding benchmark, world model benchmark, video benchmark, multimodal large language models, MLLM evaluation, video LLM benchmark, open-ended video question answering, video QA, physical reasoning, causal reasoning, object permanence, episodic memory, long video understanding, embodied AI, Physical AI">
+  <meta name="author" content="Khawar Islam, Naveed Akhtar">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://khawar-islam.github.io/wm-bench/">
+  <meta name="theme-color" content="#2563eb">
+
+  <!-- Open Graph and Twitter cards -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WM-Bench">
+  <meta property="og:title" content="WM-Bench: World-Model Video Understanding Benchmark for MLLMs">
+  <meta property="og:description" content="WM-Bench is an open-ended video understanding benchmark of 13,430 QA pairs over 1,343 videos that tests world modeling in MLLMs, with a 25-model leaderboard.">
+  <meta property="og:url" content="https://khawar-islam.github.io/wm-bench/">
+  <meta property="og:image" content="https://khawar-islam.github.io/wm-bench/static/images/wm-bench-og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WM-Bench video understanding benchmark: examples from six world-model categories">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WM-Bench: World-Model Video Understanding Benchmark for MLLMs">
+  <meta name="twitter:description" content="WM-Bench is an open-ended video understanding benchmark of 13,430 QA pairs over 1,343 videos that tests world modeling in MLLMs, with a 25-model leaderboard.">
+  <meta name="twitter:image" content="https://khawar-islam.github.io/wm-bench/static/images/wm-bench-og-image.jpg">
+
+  <!-- Google Scholar (Highwire Press) tags -->
+  <meta name="citation_title" content="WM-Bench: Towards World-Model Evaluation of Multimodal Large Language Models in Multi-Step Reasoning Videos">
+  <meta name="citation_author" content="Islam, Khawar">
+  <meta name="citation_author_institution" content="The University of Melbourne">
+  <meta name="citation_author" content="Akhtar, Naveed">
+  <meta name="citation_author_institution" content="The University of Melbourne">
+  <meta name="citation_publication_date" content="2026/12/28">
+  <meta name="citation_pdf_url" content="https://khawar-islam.github.io/wm-bench/static/pdfs/paper.pdf">
+  <meta name="citation_abstract_html_url" content="https://khawar-islam.github.io/wm-bench/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="WM-Bench; video understanding benchmark; world model benchmark; video benchmark; multimodal large language models; MLLM evaluation; video LLM benchmark; open-ended video question answering; video QA; physical reasoning; causal reasoning; object permanence; episodic memory; long video understanding; embodied AI; Physical AI">
+
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://khawar-islam.github.io/wm-bench/#website",
+   "url": "https://khawar-islam.github.io/wm-bench/",
+   "name": "WM-Bench",
+   "description": "WM-Bench is an open-ended video understanding benchmark of 13,430 QA pairs over 1,343 videos that tests world modeling in MLLMs, with a 25-model leaderboard.",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://khawar-islam.github.io/wm-bench/#paper",
+   "headline": "WM-Bench: Towards World-Model Evaluation of Multimodal Large Language Models in Multi-Step Reasoning Videos",
+   "name": "WM-Bench: Towards World-Model Evaluation of Multimodal Large Language Models in Multi-Step Reasoning Videos",
+   "abstract": "Multimodal large language models (MLLMs) are increasingly expected to serve as the perception and reasoning core of Physical AI systems, which requires them to model how the world evolves over time rather than only to recognize what a frame contains. However, existing video benchmarks mostly score multiple-choice answers to recognition-oriented questions, which leaves causal dynamics, object state, memory and goal-directed action largely untested. To address this gap, we introduce WM-Bench, an open-ended video benchmark of 13,430 human-authored question-answer pairs over 1,343 videos totalling 94.14 hours, organized into 29 subtasks under six world-model categories that range from physical dynamics and causality to object permanence, episodic memory, planning and agent intention. Every question is grounded in human-corrected segment summaries and reviewed by two independent verifiers. We evaluate 23 recent open MLLMs, eight of which were released in 2026, together with the proprietary Gemini-3.8-Flash and GPT Astra, and reveal several findings. Even GPT Astra answers only 49.40% of the questions correctly on average and the strongest open model only 22.54%, 51.68% of the questions are solved by no open model, and accuracy roughly halves from clips shorter than one minute to clips longer than ten minutes. Moreover, removing the video preserves two thirds of the accuracy of Qwen4-35B, whereas reversing the frame order changes it by only 3.10 points, which indicates that current models lean on language priors and static appearance instead of an internal model of world dynamics.",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Khawar Islam",
+     "givenName": "Khawar",
+     "familyName": "Islam",
+     "affiliation": {
+      "@type": "Organization",
+      "name": "The University of Melbourne",
+      "department": {
+       "@type": "Organization",
+       "name": "Computer Vision Research Lab, CIS"
+      }
+     }
+    },
+    {
+     "@type": "Person",
+     "name": "Naveed Akhtar",
+     "givenName": "Naveed",
+     "familyName": "Akhtar",
+     "affiliation": {
+      "@type": "Organization",
+      "name": "The University of Melbourne",
+      "department": {
+       "@type": "Organization",
+       "name": "Computer Vision Research Lab, CIS"
+      }
+     }
+    }
+   ],
+   "datePublished": "2026-12-28",
+   "inLanguage": "en",
+   "url": "https://khawar-islam.github.io/wm-bench/",
+   "image": "https://khawar-islam.github.io/wm-bench/static/images/wm-bench-og-image.jpg",
+   "keywords": "WM-Bench, video understanding benchmark, world model benchmark, video benchmark, multimodal large language models, MLLM evaluation, video LLM benchmark, open-ended video question answering, video QA, physical reasoning, causal reasoning, object permanence, episodic memory, long video understanding, embodied AI, Physical AI",
+   "about": {
+    "@id": "https://khawar-islam.github.io/wm-bench/#dataset"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://khawar-islam.github.io/wm-bench/static/pdfs/paper.pdf",
+    "encodingFormat": "application/pdf"
+   }
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://khawar-islam.github.io/wm-bench/#dataset",
+   "name": "WM-Bench",
+   "alternateName": [
+    "WM-Bench video understanding benchmark",
+    "WM-Bench world model benchmark"
+   ],
+   "description": "WM-Bench is an open-ended video understanding benchmark for world-model evaluation of multimodal large language models. It contains 13,430 human-authored question-answer pairs over 1,343 videos (94.14 hours) in 29 subtasks under six categories: Physical Dynamics and Causality; Temporal Event Structure; Object Permanence and State Tracking; Episodic and Spatial Memory; Action, Affordance and Planning; Agent Intention and Social Context.",
+   "url": "https://khawar-islam.github.io/wm-bench/",
+   "keywords": [
+    "WM-Bench",
+    "video understanding benchmark",
+    "world model benchmark",
+    "video benchmark",
+    "multimodal large language models",
+    "MLLM evaluation",
+    "video LLM benchmark",
+    "open-ended video question answering",
+    "video QA",
+    "physical reasoning",
+    "causal reasoning",
+    "object permanence",
+    "episodic memory",
+    "long video understanding",
+    "embodied AI",
+    "Physical AI"
+   ],
+   "creator": [
+    {
+     "@type": "Person",
+     "name": "Khawar Islam",
+     "givenName": "Khawar",
+     "familyName": "Islam",
+     "affiliation": {
+      "@type": "Organization",
+      "name": "The University of Melbourne",
+      "department": {
+       "@type": "Organization",
+       "name": "Computer Vision Research Lab, CIS"
+      }
+     }
+    },
+    {
+     "@type": "Person",
+     "name": "Naveed Akhtar",
+     "givenName": "Naveed",
+     "familyName": "Akhtar",
+     "affiliation": {
+      "@type": "Organization",
+      "name": "The University of Melbourne",
+      "department": {
+       "@type": "Organization",
+       "name": "Computer Vision Research Lab, CIS"
+      }
+     }
+    }
+   ],
+   "isAccessibleForFree": true,
+   "inLanguage": "en",
+   "measurementTechnique": "Open-ended video question answering scored by an LLM judge with the Video-ChatGPT accuracy and the SimpleQA criterion",
+   "variableMeasured": [
+    "Macro accuracy",
+    "Micro accuracy",
+    "SimpleQA accuracy",
+    "Judge score"
+   ],
+   "citation": {
+    "@id": "https://khawar-islam.github.io/wm-bench/#paper"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://khawar-islam.github.io/wm-bench/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is WM-Bench?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "WM-Bench is an open-ended video understanding benchmark that evaluates whether multimodal large language models (MLLMs) build an internal world model of the videos they watch. It contains 13,430 human-authored question-answer pairs over 1,343 videos totalling 94.14 hours, organized into 29 subtasks under six world-model categories."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which abilities does the WM-Bench video benchmark test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "WM-Bench covers six categories of world modeling: Physical Dynamics and Causality, Temporal Event Structure, Object Permanence and State Tracking, Episodic and Spatial Memory, Action, Affordance and Planning and Agent Intention and Social Context. Each video is annotated for one subtask with ten questions, which enables a per-capability diagnosis of every model."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is WM-Bench different from other video understanding benchmarks such as Video-MME, MVBench or MLVU?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most video benchmarks score multiple-choice answers to recognition questions. WM-Bench asks free-form questions with a median length of 43 words and free-form answers with a median length of 26 words, so a model must state the outcome, the state or the plan itself. It also measures dynamics, state tracking, memory, planning and intention on the same pool of videos, built with a human-in-the-loop pipeline and two independent verifiers per question."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How are answers scored on WM-Bench?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "An LLM judge (GPT-6.1 Terra) compares every prediction with the ground truth under two criteria, the Video-ChatGPT accuracy with a 0 to 5 score and the stricter SimpleQA criterion. The main metric is the macro accuracy over the 29 subtasks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How well do current MLLMs perform on WM-Bench?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The proprietary GPT Astra reaches a macro accuracy of 49.40% and Gemini-3.8-Flash 35.89%, while the strongest open model, MiMo-VL-7B-RL, reaches 22.54%. More than half of the questions (51.68%) are solved by none of the 23 open models, and accuracy roughly halves from clips shorter than one minute to clips longer than ten minutes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which models are evaluated on WM-Bench?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "WM-Bench evaluates 23 open MLLMs from 1B to 26B parameters, including Qwen3.5, InternVL3.5, InternVL2.5, Gemma 4, VideoChat3, MiMo-VL, WeMM-Video, Ovis2, LLaVA-Video, LLaVA-OneVision and MiniCPM-o, together with the proprietary Gemini-3.8-Flash and GPT Astra."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="static/images/wm-bench-video-understanding-benchmark-examples.webp" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/worldt.css?v=10">
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/index.js?v=10"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <script defer src="static/js/data.js?v=10"></script>
+  <script defer src="static/js/worldt.js?v=10"></script>
+</head>
+<body>
+
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <svg class="svg-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M240.971 130.524l194.343 194.343c9.373 9.373 9.373 24.569 0 33.941l-22.667 22.667c-9.357 9.357-24.522 9.375-33.901.04L224 227.495 69.255 381.516c-9.379 9.335-24.544 9.317-33.901-.04l-22.667-22.667c-9.373-9.373-9.373-24.569 0-33.941L207.03 130.525c9.372-9.373 24.568-9.373 33.941-.001z"/></svg>
+  </button>
+
+  <main id="main-content">
+
+  <!-- Title, authors and links -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title"><span class="bench-name">WM-Bench</span>: Towards World-Model Evaluation of Multimodal Large Language Models in Multi-Step Reasoning Videos</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Khawar Islam,</span>
+              <span class="author-block">Naveed Akhtar</span>
+            </div>
+            <div class="is-size-6 publication-authors">
+              <span class="author-block">Computer Vision Research Lab, CIS, The University of Melbourne</span>
+            </div>
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="static/pdfs/paper.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><svg class="svg-icon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M181.9 256.1c-5-16-4.9-46.9-2-46.9 8.4 0 7.6 36.9 2 46.9zm-1.7 47.2c-7.7 20.2-17.3 43.3-28.4 62.7 18.3-7 39-17.2 62.9-21.9-12.7-9.6-24.9-23.4-34.5-40.8zM86.1 428.1c0 .8 13.2-5.4 34.9-40.2-6.7 6.3-29.1 24.5-34.9 40.2zM248 160h136v328c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V24C0 10.7 10.7 0 24 0h200v136c0 13.2 10.8 24 24 24zm-8 171.8c-20-12.2-33.3-29-42.7-53.8 4.5-18.5 11.6-46.6 6.2-64.2-4.7-29.4-42.4-26.5-47.8-6.8-5 18.3-.4 44.1 8.1 77-11.6 27.6-28.7 64.6-40.8 85.8-.1 0-.1.1-.2.1-27.1 13.9-73.6 44.5-54.5 68 5.6 6.9 16 10 21.5 10 17.9 0 35.7-18 61.1-61.8 25.8-8.5 54.1-19.1 79-23.2 21.7 11.8 47.1 19.5 64 19.5 29.2 0 31.2-32 19.7-43.4-13.9-13.6-54.3-9.7-73.6-7.2zM377 105L279 7c-4.5-4.5-10.6-7-17-7h-6v128h128v-6.1c0-6.3-2.5-12.4-7-16.9zm-74.1 255.3c4.1-2.7-2.5-11.9-42.8-9 37.1 15.8 42.8 9 42.8 9z"/></svg></span><span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a class="external-link button is-normal is-rounded is-dark" title="arXiv link coming soon" disabled>
+                    <span class="icon"><svg class="svg-icon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M224 136V0H24C10.7 0 0 10.7 0 24v464c0 13.3 10.7 24 24 24h336c13.3 0 24-10.7 24-24V160H248c-13.2 0-24-10.8-24-24zm64 236c0 6.6-5.4 12-12 12H108c-6.6 0-12-5.4-12-12v-8c0-6.6 5.4-12 12-12h168c6.6 0 12 5.4 12 12v8zm0-64c0 6.6-5.4 12-12 12H108c-6.6 0-12-5.4-12-12v-8c0-6.6 5.4-12 12-12h168c6.6 0 12 5.4 12 12v8zm0-72v8c0 6.6-5.4 12-12 12H108c-6.6 0-12-5.4-12-12v-8c0-6.6 5.4-12 12-12h168c6.6 0 12 5.4 12 12zm96-114.1v6.1H256V0h6.1c6.4 0 12.5 2.5 17 7l97.9 98c4.5 4.5 7 10.6 7 16.9z"/></svg></span><span>arXiv (Coming Soon)</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a class="external-link button is-normal is-rounded is-dark" title="Released after review" disabled>
+                    <span class="icon"><svg class="svg-icon" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span><span>Code (Coming Soon)</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a class="external-link button is-normal is-rounded is-dark" title="Released after review" disabled>
+                    <span class="icon"><svg class="svg-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M448 73.143v45.714C448 159.143 347.667 192 224 192S0 159.143 0 118.857V73.143C0 32.857 100.333 0 224 0s224 32.857 224 73.143zM448 176v102.857C448 319.143 347.667 352 224 352S0 319.143 0 278.857V176c48.125 33.143 136.208 48.572 224 48.572S399.874 209.143 448 176zm0 160v102.857C448 479.143 347.667 512 224 512S0 479.143 0 438.857V336c48.125 33.143 136.208 48.572 224 48.572S399.874 369.143 448 336z"/></svg></span><span>Dataset (Coming Soon)</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#leaderboard" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><svg class="svg-icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M552 64H448V24c0-13.3-10.7-24-24-24H152c-13.3 0-24 10.7-24 24v40H24C10.7 64 0 74.7 0 88v56c0 35.7 22.5 72.4 61.9 100.7 31.5 22.7 69.8 37.1 110 41.7C203.3 338.5 240 360 240 360v72h-48c-35.3 0-64 20.7-64 56v12c0 6.6 5.4 12 12 12h296c6.6 0 12-5.4 12-12v-12c0-35.3-28.7-56-64-56h-48v-72s36.7-21.5 68.1-73.6c40.3-4.6 78.6-19 110-41.7 39.3-28.3 61.9-65 61.9-100.7V88c0-13.3-10.7-24-24-24zM99.3 192.8C74.9 175.2 64 155.6 64 144v-16h64.2c1 32.6 5.8 61.2 12.8 86.2-15.1-5.2-29.2-12.4-41.7-21.4zM512 144c0 16.1-17.7 36.1-35.3 48.8-12.5 9-26.7 16.2-41.8 21.4 7-25 11.8-53.6 12.8-86.2H512v16z"/></svg></span><span>Leaderboard</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#results" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><svg class="svg-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M332.8 320h38.4c6.4 0 12.8-6.4 12.8-12.8V172.8c0-6.4-6.4-12.8-12.8-12.8h-38.4c-6.4 0-12.8 6.4-12.8 12.8v134.4c0 6.4 6.4 12.8 12.8 12.8zm96 0h38.4c6.4 0 12.8-6.4 12.8-12.8V76.8c0-6.4-6.4-12.8-12.8-12.8h-38.4c-6.4 0-12.8 6.4-12.8 12.8v230.4c0 6.4 6.4 12.8 12.8 12.8zm-288 0h38.4c6.4 0 12.8-6.4 12.8-12.8v-70.4c0-6.4-6.4-12.8-12.8-12.8h-38.4c-6.4 0-12.8 6.4-12.8 12.8v70.4c0 6.4 6.4 12.8 12.8 12.8zm96 0h38.4c6.4 0 12.8-6.4 12.8-12.8V108.8c0-6.4-6.4-12.8-12.8-12.8h-38.4c-6.4 0-12.8 6.4-12.8 12.8v198.4c0 6.4 6.4 12.8 12.8 12.8zM496 384H64V80c0-8.84-7.16-16-16-16H16C7.16 64 0 71.16 0 80v336c0 17.67 14.33 32 32 32h464c8.84 0 16-7.16 16-16v-32c0-8.84-7.16-16-16-16z"/></svg></span><span>Results</span>
+                  </a>
+                </span>
+              </div>
+              <nav class="section-nav" aria-label="Page sections">
+                <a href="#abstract">Abstract</a><a href="#highlights">Highlights</a><a href="#taxonomy">Taxonomy</a><a href="#construction">Construction</a><a href="#statistics">Statistics</a><a href="#leaderboard">Leaderboard</a><a href="#results">Results</a><a href="#faq">FAQ</a><a href="#BibTeX">BibTeX</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <img src="static/images/wm-bench-video-understanding-benchmark-examples.webp" width="1390" height="850" fetchpriority="high" alt="WM-Bench video understanding benchmark examples from six world-model categories, each with video frames, a question, the ground-truth answer and the MiMo-VL-7B-RL prediction" class="teaser-img">
+        <p class="subtitle has-text-centered">
+          Examples from the six categories of <b>WM-Bench</b>, each with a human-authored question (Q) and its ground-truth answer (A).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section class="section hero is-light" id="abstract">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Multimodal large language models (MLLMs) are increasingly expected to serve as the perception and reasoning core of Physical AI systems, which requires them to model how the world evolves over time rather than only to recognize what a frame contains. However, existing video benchmarks mostly score multiple-choice answers to recognition-oriented questions, which leaves causal dynamics, object state, memory and goal-directed action largely untested. To address this gap, we introduce WM-Bench, an open-ended video benchmark of 13,430 human-authored question-answer pairs over 1,343 videos totalling 94.14 hours, organized into 29 subtasks under six world-model categories that range from physical dynamics and causality to object permanence, episodic memory, planning and agent intention. Every question is grounded in human-corrected segment summaries and reviewed by two independent verifiers. We evaluate 23 recent open MLLMs, eight of which were released in 2026, together with the proprietary Gemini-3.8-Flash and GPT Astra, and reveal several findings. Even GPT Astra answers only 49.40% of the questions correctly on average and the strongest open model only 22.54%, 51.68% of the questions are solved by no open model, and accuracy roughly halves from clips shorter than one minute to clips longer than ten minutes. Moreover, removing the video preserves two thirds of the accuracy of Qwen4-35B, whereas reversing the frame order changes it by only 3.10 points, which indicates that current models lean on language priors and static appearance instead of an internal model of world dynamics.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key numbers -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="stats-row">
+        <div class="stat"><div class="num" data-count="13430">13,430</div><div class="lbl">QA pairs</div></div>
+        <div class="stat"><div class="num" data-count="1343">1,343</div><div class="lbl">Videos</div></div>
+        <div class="stat"><div class="num" data-count="94.14" data-dec="2">94.14</div><div class="lbl">Hours</div></div>
+        <div class="stat"><div class="num" data-count="29">29</div><div class="lbl">Subtasks</div></div>
+        <div class="stat"><div class="num" data-count="6">6</div><div class="lbl">Categories</div></div>
+        <div class="stat"><div class="num" data-count="25">25</div><div class="lbl">MLLMs</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section class="section" id="highlights">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Highlights</h2>
+      <div class="content has-text-justified">
+        <p>WM-Bench is a <strong>world model benchmark</strong> for video. It evaluates open-ended video question answering in multimodal large language models (MLLMs) across physical dynamics and causality, temporal event structure, object permanence and state tracking, episodic and spatial memory, action, affordance and planning, and agent intention and social context. Unlike multiple-choice video benchmarks, every answer is free-form, so a model has to state the outcome, the state or the plan itself.</p>
+      </div>
+      <div class="hl-grid">
+        <div class="hl"><h3>Far from solved</h3><p>Even the proprietary GPT Astra answers only 49.40% of the questions correctly on average, Gemini-3.8-Flash 35.89% and the strongest open model, MiMo-VL-7B-RL, 22.54%.</p></div>
+        <div class="hl"><h3>Hard for every model</h3><p>51.68% of the 13,430 questions are answered correctly by none of the 23 open MLLMs, and only 13 are answered by all of them.</p></div>
+        <div class="hl"><h3>Size is a weak predictor</h3><p>The correlation between model size and accuracy is only 0.26, and the 4B WeMM-Video-4B matches the 7B MiMo-VL-7B-RL while InternVL2.5-26B stays below both.</p></div>
+        <div class="hl"><h3>Long videos are harder</h3><p>Accuracy roughly halves from clips shorter than one minute to clips longer than ten minutes, for all six strongest open models.</p></div>
+        <div class="hl"><h3>Outcomes are easier than tracking</h3><p>Physical outcome and counterfactual questions are the easiest, whereas causal chains, episode retrieval and state transfer remain among the hardest subtasks.</p></div>
+        <div class="hl"><h3>Weak use of temporal evidence</h3><p>Removing the video keeps two thirds of the accuracy of Qwen4-35B, and reversing the frame order changes it by only 3.10 points.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Examples carousel -->
+  <section class="hero is-small is-light">
+    <div class="hero-body">
+      <div class="container">
+        <h2 class="title is-3 has-text-centered">Benchmark Examples</h2>
+        <p class="subtitle has-text-centered">Ground-truth answers and the predictions of MiMo-VL-7B-RL on six questions.</p>
+        <div id="examples-carousel" class="carousel results-carousel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Taxonomy -->
+  <section class="section" id="taxonomy">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Task Taxonomy</h2>
+      <div class="content has-text-justified">
+        <p>WM-Bench organizes 29 subtasks under six world-model categories. The inner ring shows the categories and the outer ring shows their subtasks, with each arc proportional to its number of QA pairs. Hover over an arc to see its details.</p>
+      </div>
+      <div class="columns is-vcentered">
+        <div class="column is-7"><div id="sunburst" class="anim-target"></div></div>
+        <div class="column is-5"><div id="tax-info" class="box tax-info"><p class="has-text-grey has-text-centered">Hover over the chart</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Construction -->
+  <section class="section hero is-light" id="construction">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Benchmark Construction</h2>
+      <div class="content has-text-justified">
+        <p>WM-Bench is built with a human-in-the-loop, semi-automatic pipeline. Videos from social video platforms and public datasets are first categorized by annotators, and GPT-6.3 Astra drafts a summary of every temporally ordered segment. Annotators then correct these summaries against the video, write ten QA pairs per clip that are grounded in the verified segments, and two independent verifiers review every QA pair, with rejected items returned for revision.</p>
+      </div>
+    </div>
+    <div class="container flow-container">
+      <div class="flow" id="flow">
+        <svg class="flow-loop" id="flow-loop" aria-hidden="true"></svg>
+        <div class="flow-step">
+          <div class="flow-head"><span class="flow-dot">1</span><span class="flow-arrow"></span></div>
+          <h3>Multi-Source Collection</h3>
+          <div class="flow-img"><img src="static/images/pipeline/step1.png" width="363" height="305" loading="lazy" decoding="async" alt="WM-Bench construction step 1: multi-source collection of videos from social platforms and public datasets"></div>
+          <p>Social platforms and public datasets</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-head"><span class="flow-dot">2</span><span class="flow-arrow"></span></div>
+          <h3>Human Categorization</h3>
+          <div class="flow-img"><img src="static/images/pipeline/step2.png" width="350" height="351" loading="lazy" decoding="async" alt="WM-Bench construction step 2: human categorization of each clip into one of 29 subtasks"></div>
+          <p>One of 29 subtasks per video</p>
+        </div>
+        <div class="flow-step model">
+          <div class="flow-head"><span class="flow-dot">3</span><span class="flow-arrow"></span></div>
+          <h3>Segment-wise Summarization</h3>
+          <div class="flow-img"><img src="static/images/pipeline/step3.png" width="560" height="383" loading="lazy" decoding="async" alt="WM-Bench construction step 3: GPT-6.3 Astra drafts a summary of every video segment"></div>
+          <p>A draft summary for every segment</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-head"><span class="flow-dot">4</span><span class="flow-arrow"></span></div>
+          <h3>Summary Correction</h3>
+          <div class="flow-img"><img src="static/images/pipeline/step4.png" width="262" height="227" loading="lazy" decoding="async" alt="WM-Bench construction step 4: annotators correct each segment summary against the video"></div>
+          <p>Annotators fix factual and physical errors</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-head"><span class="flow-dot">5</span><span class="flow-arrow"></span></div>
+          <h3>Human QA Authoring</h3>
+          <div class="flow-img"><img src="static/images/pipeline/step5.png" width="467" height="312" loading="lazy" decoding="async" alt="WM-Bench construction step 5: human authoring of open-ended question-answer pairs"></div>
+          <p>Ten open-ended QA pairs per video, no shortcuts</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-head"><span class="flow-dot">6</span><span class="flow-arrow"></span></div>
+          <h3>Multi-Annotator Verification</h3>
+          <div class="flow-img"><img src="static/images/pipeline/step6.png" width="397" height="184" loading="lazy" decoding="async" alt="WM-Bench construction step 6: two independent verifiers review every QA pair"></div>
+          <p>Every QA pair reviewed by two verifiers</p>
+        </div>
+        <div class="flow-step final">
+          <div class="flow-head"><span class="flow-dot"><svg class="svg-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"/></svg></span></div>
+          <h3>Released Benchmark</h3>
+          <div class="flow-stats">
+            <div><b data-flow-count="13430">13,430</b>QA pairs</div>
+            <div><b data-flow-count="1343">1,343</b>videos</div>
+            <div><b data-flow-count="94.14" data-dec="2" data-suf=" h">94.14 h</b>of video</div>
+            <div><b data-flow-count="29">29</b>subtasks</div>
+          </div>
+        </div>
+      </div>
+      <div class="flow-legend"><span><i class="lg human"></i>human step</span><span><i class="lg model"></i>model step</span></div>
+    </div>
+  </section>
+
+  <!-- Statistics -->
+  <section class="section" id="statistics">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Benchmark Statistics</h2>
+      <div class="content has-text-justified">
+        <p>Clips range from 1.03 seconds to 21.76 minutes with a median of 2.94 minutes, and Episodic and Spatial Memory is the largest category.</p>
+      </div>
+      <div class="columns">
+        <div class="column"><div class="box"><h3 class="title is-6">Video duration (minutes)</h3><div class="chart-box"><canvas id="ch-hist"></canvas></div></div></div>
+        <div class="column"><div class="box"><h3 class="title is-6">QA pairs per category</h3><div class="chart-box"><canvas id="ch-catqa"></canvas></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaderboard -->
+  <section class="section hero is-light" id="leaderboard">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered">Leaderboard of Video Understanding Results</h2>
+      <p class="subtitle has-text-centered">Accuracy (%) of 23 open and two proprietary MLLMs with 8 uniformly sampled frames. Click a column to sort, and tick a model to show it in the radar chart.</p>
+      <div class="lb-controls">
+        <div class="buttons has-addons" id="lb-view">
+          <button class="button is-small is-dark is-selected" data-view="cat">Per category</button>
+          <button class="button is-small" data-view="overall">Overall metrics</button>
+        </div>
+        <div class="buttons has-addons" id="lb-group">
+          <button class="button is-small is-dark is-selected" data-g="all">All</button>
+          <button class="button is-small" data-g="prop">Proprietary</button>
+          <button class="button is-small" data-g="small">&le; 5B</button>
+          <button class="button is-small" data-g="large">&ge; 7B</button>
+        </div>
+      </div>
+      <div class="columns">
+        <div class="column is-8"><div class="box table-box"><table class="table is-fullwidth is-hoverable" id="lb"><caption class="is-sr-only">WM-Bench leaderboard: accuracy (%) per world-model category</caption><thead><tr><th>#</th><th>Model</th><th>Dyn.</th><th>Temp.</th><th>Obj.</th><th>Epi.</th><th>Act.</th><th>Int.</th><th>Mean</th></tr></thead><tbody><tr><td>1</td><td class="name">GPT Astra <small>API</small></td><td>55.91</td><td>36.79</td><td>48.00</td><td>32.15</td><td>61.90</td><td>46.98</td><td>46.96</td></tr><tr><td>2</td><td class="name">Gemini-3.8-Flash <small>API</small></td><td>40.62</td><td>26.73</td><td>34.87</td><td>23.36</td><td>44.97</td><td>34.13</td><td>34.11</td></tr><tr><td>3</td><td class="name">WeMM-Video-4B <small>4B</small></td><td>31.09</td><td>17.74</td><td>17.27</td><td>15.26</td><td>23.65</td><td>23.04</td><td>21.34</td></tr><tr><td>4</td><td class="name">MiMo-VL-7B-RL <small>7B</small></td><td>31.61</td><td>17.17</td><td>16.69</td><td>13.30</td><td>25.32</td><td>22.33</td><td>21.07</td></tr><tr><td>5</td><td class="name">InternVL2.5-26B <small>26B</small></td><td>25.51</td><td>18.25</td><td>16.05</td><td>15.67</td><td>20.62</td><td>21.55</td><td>19.61</td></tr><tr><td>6</td><td class="name">Ovis2-8B <small>8B</small></td><td>25.03</td><td>16.75</td><td>15.18</td><td>16.61</td><td>19.72</td><td>19.98</td><td>18.88</td></tr><tr><td>7</td><td class="name">Qwen3.5-4B <small>4B</small></td><td>26.22</td><td>17.35</td><td>16.38</td><td>14.38</td><td>19.15</td><td>19.20</td><td>18.78</td></tr><tr><td>8</td><td class="name">InternVL3.5-8B <small>8B</small></td><td>23.74</td><td>15.00</td><td>14.02</td><td>14.18</td><td>18.71</td><td>17.75</td><td>17.23</td></tr><tr><td>9</td><td class="name">MiniCPM-o-2.6 <small>8B</small></td><td>21.36</td><td>15.71</td><td>13.30</td><td>14.55</td><td>16.99</td><td>17.12</td><td>16.50</td></tr><tr><td>10</td><td class="name">VideoChat3-4B <small>4B</small></td><td>21.70</td><td>13.99</td><td>12.86</td><td>14.29</td><td>16.33</td><td>16.62</td><td>15.96</td></tr><tr><td>11</td><td class="name">InternVL3.5-4B <small>4B</small></td><td>19.93</td><td>13.79</td><td>13.03</td><td>12.50</td><td>17.57</td><td>16.18</td><td>15.50</td></tr><tr><td>12</td><td class="name">Gemma-4-E4B <small>4.5B</small></td><td>20.39</td><td>13.02</td><td>13.52</td><td>10.96</td><td>18.48</td><td>16.30</td><td>15.45</td></tr><tr><td>13</td><td class="name">Gemma-4-E2B <small>2.3B</small></td><td>20.08</td><td>11.86</td><td>11.94</td><td>8.82</td><td>20.82</td><td>18.77</td><td>15.38</td></tr><tr><td>14</td><td class="name">LLaVA-OneVision-7B <small>7B</small></td><td>16.84</td><td>10.51</td><td>7.84</td><td>12.48</td><td>11.56</td><td>12.36</td><td>11.93</td></tr><tr><td>15</td><td class="name">InternVideo2.5-8B <small>8B</small></td><td>17.89</td><td>8.14</td><td>8.58</td><td>11.24</td><td>11.71</td><td>13.13</td><td>11.78</td></tr><tr><td>16</td><td class="name">LFM3-VL-2B <small>1.9B</small></td><td>14.73</td><td>10.48</td><td>6.72</td><td>12.58</td><td>10.27</td><td>12.77</td><td>11.26</td></tr><tr><td>17</td><td class="name">NVILA-8B <small>8B</small></td><td>13.79</td><td>11.24</td><td>7.95</td><td>11.06</td><td>11.10</td><td>11.30</td><td>11.07</td></tr><tr><td>18</td><td class="name">Eagle2-9B <small>9B</small></td><td>17.38</td><td>9.43</td><td>6.75</td><td>6.69</td><td>12.87</td><td>12.44</td><td>10.93</td></tr><tr><td>19</td><td class="name">Qwen3.5-2B <small>2B</small></td><td>14.61</td><td>11.15</td><td>8.49</td><td>10.17</td><td>9.39</td><td>10.18</td><td>10.67</td></tr><tr><td>20</td><td class="name">LLaVA-Video-7B <small>7B</small></td><td>14.64</td><td>9.40</td><td>7.85</td><td>11.82</td><td>9.89</td><td>9.88</td><td>10.58</td></tr><tr><td>21</td><td class="name">MiniCPM-V-4.7-1B <small>1B</small></td><td>14.60</td><td>10.12</td><td>7.44</td><td>10.54</td><td>8.96</td><td>11.75</td><td>10.57</td></tr><tr><td>22</td><td class="name">VideoChat-Flash-7B <small>7B</small></td><td>12.61</td><td>7.64</td><td>7.30</td><td>11.10</td><td>8.00</td><td>8.30</td><td>9.16</td></tr><tr><td>23</td><td class="name">VideoLLaMA3-7B <small>7B</small></td><td>13.72</td><td>6.89</td><td>6.67</td><td>7.63</td><td>9.76</td><td>10.07</td><td>9.12</td></tr><tr><td>24</td><td class="name">LLaVA-NeXT-Video-7B <small>7B</small></td><td>9.39</td><td>5.12</td><td>2.44</td><td>6.43</td><td>6.37</td><td>8.38</td><td>6.36</td></tr><tr><td>25</td><td class="name">SmolVLM2 <small>2.2B</small></td><td>8.69</td><td>6.19</td><td>4.59</td><td>7.42</td><td>4.35</td><td>5.00</td><td>6.04</td></tr></tbody></table></div></div>
+        <div class="column is-4"><div class="box"><h3 class="title is-6">Category profile</h3><div class="chart-box tall"><canvas id="ch-radar"></canvas></div></div></div>
+      </div>
+      <p class="has-text-centered has-text-grey is-size-7">Dyn., Temp., Obj., Epi., Act. and Int. denote the six categories. Macro is the mean accuracy over the 29 subtasks, Micro is the accuracy over all questions, SQA is the share of answers judged Correct under the SimpleQA criterion, and Score is the judge score from 0 to 5. All answers are judged by GPT-6.1 Terra.</p>
+    </div>
+  </section>
+
+  <!-- Analysis -->
+  <section class="section" id="results">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Results and Analysis</h2>
+      <div class="columns">
+        <div class="column"><div class="box"><h3 class="title is-6">Accuracy versus video duration</h3><div class="chart-box"><canvas id="ch-dur"></canvas></div>
+          <p class="is-size-7 has-text-grey">Accuracy of the six strongest open models across duration bins.</p></div></div>
+        <div class="column"><div class="box"><h3 class="title is-6">Questions solved by at least k open models</h3><div class="chart-box"><canvas id="ch-diff"></canvas></div>
+          <p class="is-size-7 has-text-grey">Share of questions in each category that at least k of the 23 open models answer correctly.</p></div></div>
+      </div>
+      <div class="box"><h3 class="title is-6">Input diagnostics</h3><div class="chart-box wide"><canvas id="ch-diag"></canvas></div>
+        <p class="is-size-7 has-text-grey">Accuracy of three models under the nine input conditions on a stratified subset of 290 QA pairs.</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section hero is-light" id="faq">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Frequently Asked Questions</h2>
+      <details class="faq"><summary><h3>What is WM-Bench?</h3></summary><p>WM-Bench is an open-ended video understanding benchmark that evaluates whether multimodal large language models (MLLMs) build an internal world model of the videos they watch. It contains 13,430 human-authored question-answer pairs over 1,343 videos totalling 94.14 hours, organized into 29 subtasks under six world-model categories.</p></details>
+      <details class="faq"><summary><h3>Which abilities does the WM-Bench video benchmark test?</h3></summary><p>WM-Bench covers six categories of world modeling: Physical Dynamics and Causality, Temporal Event Structure, Object Permanence and State Tracking, Episodic and Spatial Memory, Action, Affordance and Planning and Agent Intention and Social Context. Each video is annotated for one subtask with ten questions, which enables a per-capability diagnosis of every model.</p></details>
+      <details class="faq"><summary><h3>How is WM-Bench different from other video understanding benchmarks such as Video-MME, MVBench or MLVU?</h3></summary><p>Most video benchmarks score multiple-choice answers to recognition questions. WM-Bench asks free-form questions with a median length of 43 words and free-form answers with a median length of 26 words, so a model must state the outcome, the state or the plan itself. It also measures dynamics, state tracking, memory, planning and intention on the same pool of videos, built with a human-in-the-loop pipeline and two independent verifiers per question.</p></details>
+      <details class="faq"><summary><h3>How are answers scored on WM-Bench?</h3></summary><p>An LLM judge (GPT-6.1 Terra) compares every prediction with the ground truth under two criteria, the Video-ChatGPT accuracy with a 0 to 5 score and the stricter SimpleQA criterion. The main metric is the macro accuracy over the 29 subtasks.</p></details>
+      <details class="faq"><summary><h3>How well do current MLLMs perform on WM-Bench?</h3></summary><p>The proprietary GPT Astra reaches a macro accuracy of 49.40% and Gemini-3.8-Flash 35.89%, while the strongest open model, MiMo-VL-7B-RL, reaches 22.54%. More than half of the questions (51.68%) are solved by none of the 23 open models, and accuracy roughly halves from clips shorter than one minute to clips longer than ten minutes.</p></details>
+      <details class="faq"><summary><h3>Which models are evaluated on WM-Bench?</h3></summary><p>WM-Bench evaluates 23 open MLLMs from 1B to 26B parameters, including Qwen3.5, InternVL3.5, InternVL2.5, Gemma 4, VideoChat3, MiMo-VL, WeMM-Video, Ovis2, LLaVA-Video, LLaVA-OneVision and MiniCPM-o, together with the proprietary Gemini-3.8-Flash and GPT Astra.</p></details>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <svg class="svg-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M320 448v40c0 13.255-10.745 24-24 24H24c-13.255 0-24-10.745-24-24V120c0-13.255 10.745-24 24-24h72v296c0 30.879 25.121 56 56 56h168zm0-344V0H152c-13.255 0-24 10.745-24 24v368c0 13.255 10.745 24 24 24h272c13.255 0 24-10.745 24-24V128H344c-13.2 0-24-10.8-24-24zm120.971-31.029L375.029 7.029A24 24 0 0 0 358.059 0H352v96h96v-6.059a24 24 0 0 0-7.029-16.97z"/></svg>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@article{wmbench2027,
+  title     = {WM-Bench: Towards World-Model Evaluation of Multimodal Large Language Models in Multi-Step Reasoning Videos},
+  author    = {Islam, Khawar and Akhtar, Naveed},
+  journal   = {arXiv preprint},
+  year      = {2027}
+}</code></pre>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p><strong>WM-Bench</strong>: an open-ended video understanding benchmark for world-model evaluation of multimodal large language models.
+              <a href="#leaderboard">Leaderboard</a> &middot; <a href="#results">Results</a> &middot; <a href="static/pdfs/paper.pdf">Paper (PDF)</a> &middot; <a href="#BibTeX">Cite</a></p>
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="wt-tooltip" id="tip"></div>
+</body>
+</html>
