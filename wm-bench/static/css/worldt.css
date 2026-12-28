@@ -140,3 +140,5 @@ main section[id] { scroll-margin-top: 52px; }
 @media (max-width: 768px) { .top-nav { justify-content: flex-start; gap: 0 1.1rem; } }
 /* all link buttons on one line on wider screens */
 @media (min-width: 1024px) { .publication-links { display: flex; flex-wrap: nowrap; justify-content: center; } .publication-links .link-block a { margin: 8px 5px; } }
+/* one page width for every section, equal to the construction pipeline */
+@media (min-width: 1024px) { .container, .container.is-max-desktop, .container.is-max-widescreen { max-width: 1240px !important; width: calc(100% - 64px); } }
