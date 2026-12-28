@@ -238,7 +238,7 @@
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-  <link rel="stylesheet" href="static/css/worldt.css?v=12">
+  <link rel="stylesheet" href="static/css/worldt.css?v=13">
 
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="static/js/bulma-carousel.min.js"></script>
@@ -255,7 +255,7 @@
   </button>
 
   <nav class="section-nav top-nav" aria-label="Page sections">
-                <a href="#abstract">Abstract</a><a href="#highlights">Highlights</a><a href="#taxonomy">Taxonomy</a><a href="#construction">Construction</a><a href="#statistics">Statistics</a><a href="#leaderboard">Leaderboard</a><a href="#results">Results</a><a href="#faq">FAQ</a><a href="#BibTeX">BibTeX</a>
+                <a href="#abstract">Abstract</a><a href="#taxonomy">Taxonomy</a><a href="#construction">Construction</a><a href="#statistics">Statistics</a><a href="#leaderboard">Leaderboard</a><a href="#results">Results</a><a href="#faq">FAQ</a><a href="#BibTeX">BibTeX</a>
               </nav>
 
   <main id="main-content">
@@ -356,23 +356,6 @@
     </div>
   </section>
 
-  <!-- Highlights -->
-  <section class="section" id="highlights">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">Highlights</h2>
-      <div class="content has-text-justified">
-        <p>WM-Bench is a <strong>world model benchmark</strong> for video. It evaluates open-ended video question answering in multimodal large language models (MLLMs) across physical dynamics and causality, temporal event structure, object permanence and state tracking, episodic and spatial memory, action, affordance and planning, and agent intention and social context. Unlike multiple-choice video benchmarks, every answer is free-form, so a model has to state the outcome, the state or the plan itself.</p>
-      </div>
-      <div class="hl-grid">
-        <div class="hl"><h3>Far from solved</h3><p>Even the proprietary GPT Astra answers only 49.40% of the questions correctly on average, Gemini-3.8-Flash 35.89% and the strongest open model, MiMo-VL-7B-RL, 22.54%.</p></div>
-        <div class="hl"><h3>Hard for every model</h3><p>51.68% of the 13,430 questions are answered correctly by none of the 23 open MLLMs, and only 13 are answered by all of them.</p></div>
-        <div class="hl"><h3>Size is a weak predictor</h3><p>The correlation between model size and accuracy is only 0.26, and the 4B WeMM-Video-4B matches the 7B MiMo-VL-7B-RL while InternVL2.5-26B stays below both.</p></div>
-        <div class="hl"><h3>Long videos are harder</h3><p>Accuracy roughly halves from clips shorter than one minute to clips longer than ten minutes, for all six strongest open models.</p></div>
-        <div class="hl"><h3>Outcomes are easier than tracking</h3><p>Physical outcome and counterfactual questions are the easiest, whereas causal chains, episode retrieval and state transfer remain among the hardest subtasks.</p></div>
-        <div class="hl"><h3>Weak use of temporal evidence</h3><p>Removing the video keeps two thirds of the accuracy of Qwen4-35B, and reversing the frame order changes it by only 3.10 points.</p></div>
-      </div>
-    </div>
-  </section>
 
   <!-- Examples carousel -->
   <section class="hero is-small is-light">
