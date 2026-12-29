@@ -142,3 +142,9 @@ main section[id] { scroll-margin-top: 52px; }
 @media (min-width: 1024px) { .publication-links { display: flex; flex-wrap: nowrap; justify-content: center; } .publication-links .link-block a { margin: 8px 5px; } }
 /* one page width for every section, equal to the construction pipeline */
 @media (min-width: 1024px) { .container, .container.is-max-desktop, .container.is-max-widescreen { max-width: 1240px !important; width: calc(100% - 64px); } }
+
+/* author and affiliation lines under the title */
+.hero-authors { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 2.2rem; margin: 1.4rem 0 .9rem; font-size: 1.3rem; font-weight: 400; }
+.hero-authors a { color: #2563eb; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.hero-authors a:hover { color: #1d4ed8; }
+.hero-affil { color: #475569; font-size: 1.02rem; line-height: 1.65; margin-bottom: 1.4rem; }
